@@ -5,12 +5,20 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:postgresql://localhost:5432/inventory_db";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "123456";
+    private static final String URL = env("DB_URL", "jdbc:postgresql://localhost:5432/inventory_db");
+    private static final String USER = env("DB_USER", "postgres");
+    private static final String PASSWORD = env("DB_PASSWORD", null);
 
-    // Her çaðrýldýðýnda yeni ve açýk bir baðlantý üretir
+    // Her Ã§aÄŸrÄ±ldÄ±ÄŸÄ±nda yeni ve aÃ§Ä±k bir baÄŸlantÄ± Ã¼retir
     public static Connection getConnection() throws SQLException {
+        if (PASSWORD == null) {
+            throw new SQLException("DB_PASSWORD ortam degiskeni tanimli degil.");
+        }
         return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+
+    private static String env(String name, String defaultValue) {
+        String value = System.getenv(name);
+        return value == null || value.isEmpty() ? defaultValue : value;
     }
 }
