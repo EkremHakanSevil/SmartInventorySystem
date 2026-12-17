@@ -13,7 +13,7 @@ CREATE TABLE products (
     unit_price NUMERIC(10, 2)
 );
 
--- Stock Movements (Ýliþkili Tablo - PK & FK)
+-- Stock Movements (Ä°liÅŸkili Tablo - PK & FK)
 CREATE TABLE stock_movements (
     movement_id SERIAL PRIMARY KEY,
     product_id INT,

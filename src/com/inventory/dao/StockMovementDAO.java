@@ -22,7 +22,7 @@ public class StockMovementDAO {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
-            conn.setAutoCommit(false); // Transaction başlat
+            conn.setAutoCommit(false); // Transaction baÅŸlat
 
             // 1. Hareketi kaydet
             try (PreparedStatement pstmtMove = conn.prepareStatement(insertMovementSql)) {
@@ -33,19 +33,19 @@ public class StockMovementDAO {
                 pstmtMove.executeUpdate();
             }
 
-            // 2. Ürün stoğunu güncelle
+            // 2. ÃœrÃ¼n stoÄŸunu gÃ¼ncelle
             int rowsUpdated;
             try (PreparedStatement pstmtProd = conn.prepareStatement(updateProductSql)) {
                 pstmtProd.setInt(1, quantity);
                 pstmtProd.setInt(2, productId);
                 if (movementType.equalsIgnoreCase("OUT")) {
-                    pstmtProd.setInt(3, quantity); // Yetersiz stok kontrolü
+                    pstmtProd.setInt(3, quantity); // Yetersiz stok kontrolÃ¼
                 }
                 rowsUpdated = pstmtProd.executeUpdate();
             }
 
             if (rowsUpdated > 0) {
-                conn.commit(); // Başarılıysa onayla
+                conn.commit(); // BaÅŸarÄ±lÄ±ysa onayla
                 return true;
             } else {
                 conn.rollback(); // Yetersiz stok vb. durumlarda geri al

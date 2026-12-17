@@ -10,11 +10,11 @@ public class Product {
     private int minThreshold;
     private BigDecimal unitPrice;
 
-    // Boþ Constructor (DAO iþlemleri için)
+    // BoÅŸ Constructor (DAO iÅŸlemleri iÃ§in)
     public Product() {
     }
 
-    // Parametreli Constructor (Yeni ürün ekleme için)
+    // Parametreli Constructor (Yeni Ã¼rÃ¼n ekleme iÃ§in)
     public Product(String productName, String category, int stockQuantity, int minThreshold, BigDecimal unitPrice) {
         this.productName = productName;
         this.category = category;
@@ -23,7 +23,7 @@ public class Product {
         this.unitPrice = unitPrice;
     }
 
-    // Tam Constructor (Tüm alanlarla)
+    // Tam Constructor (TÃ¼m alanlarla)
     public Product(int productId, String productName, String category, int stockQuantity, int minThreshold, BigDecimal unitPrice) {
         this.productId = productId;
         this.productName = productName;
@@ -33,7 +33,7 @@ public class Product {
         this.unitPrice = unitPrice;
     }
 
-    // Getter ve Setter Metotlarý
+    // Getter ve Setter MetotlarÄ±
     public int getProductId() {
         return productId;
     }
